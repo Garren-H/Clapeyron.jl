@@ -123,7 +123,7 @@ end
 StaticForwardDiffTags.inner_function(f::μequality1_obj{:Psat}) = μp_equality1_p
 StaticForwardDiffTags.inner_function(f::μequality1_obj{:Tsat}) = μp_equality1_T
 StaticForwardDiffTags.inner_function(f::μequality1_obj{:Tsat2}) = μp_equality1_T2
-StaticForwardDiffTags.deferred_valtype(f::μequality1_obj{TYPE,M1,M2,TT,PS,MUS,Z}) where {TYPE,M1,M2,TT,PS,MUS,Z} = Base.promote_eltype(f.model1,f.model2,f.X,f.ps,f.μs,f.z)
+StaticForwardDiffTags.deferred_valtype(f::μequality1_obj{TYPE,M1,M2,TT,PS,MUS,Z}) where {TYPE,M1,M2,TT,PS,MUS,Z} = Base.mapreduce(Base.eltype, Base.promote_type, (f.model1,f.model2,f.X,f.ps,f.μs,f.z))
 
 function try_2ph_edge_pressure(model1,model2,T,v10,v20,ps,μs,z,method)
     f = WithContext(edge_pressure_objective(model1,model2,T,ps,μs,z),∂Tag{∂₁f}())

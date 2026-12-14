@@ -102,7 +102,7 @@ struct CritPure{M,T,Z}
     z::Z
 end
 
-StaticForwardDiffTags.deferred_valtype(m::CritPure) = Base.promote_eltype(m.model,m.T̄,m.z)
+StaticForwardDiffTags.deferred_valtype(m::CritPure) = Base.mapreduce(Base.eltype, Base.promote_type, (m.model,m.T̄,m.z))
 
 function ObjCritPure(model::T,F,T̄,x,z) where T
     sv = __ObjCritPure(model,T̄,x,z)

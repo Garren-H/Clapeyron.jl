@@ -135,6 +135,7 @@ maketag(f::F,v::V) where {F<:WithContext,V} = STag(f,V)
 maketag(f::F,v::Type{V}) where {F<:WithContext,V} = STag(f,V)
 
 @inline maketagtype(f::F,v::V) where {F,V} = typeof(maketag(f,v))
+@inline maketagtype(f::F,::Type{V}) where {F,V} = typeof(maketag(f,V))
 
 include("with_context.jl") #WithContext utilities
 include("config.jl") #config overloads
